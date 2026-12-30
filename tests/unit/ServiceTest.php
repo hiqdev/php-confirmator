@@ -76,16 +76,6 @@ class ServiceTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($token->check([]));
     }
 
-    public function testTokenEndsAtTillTimeWhenNotAfterIsNotGiven()
-    {
-        $tillTime = date('c', time() - 1);
-
-        $token = $this->service->issueToken(['till_time' => $tillTime]);
-
-        $this->assertSame(date('Y-m-d H:i:s', strtotime($tillTime)), $token->get('notAfter'));
-        $this->assertFalse($token->check([]));
-    }
-
     public function testTokenWithoutAnyEndLivesAWeek()
     {
         $before = time();

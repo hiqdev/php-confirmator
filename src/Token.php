@@ -28,8 +28,7 @@ class Token
     protected function prepareData(array $data)
     {
         if (empty($data['notAfter'])) {
-            // Callers often give the end as till_time only: it is the end they asked for.
-            $data['notAfter'] = empty($data['till_time']) ? '+ 1 week' : $data['till_time'];
+            $data['notAfter'] = '+ 1 week';
         }
         foreach ($data as $key => &$value) {
             if ($key === 'notAfter' || $key === 'notBefore') {
