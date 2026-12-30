@@ -28,7 +28,8 @@ class Token
     protected function prepareData(array $data)
     {
         if (empty($data['notAfter'])) {
-            $data['notAfter'] = '+ 1 week';
+            // Callers often give the end as till_time only: it is the end they asked for.
+            $data['notAfter'] = empty($data['till_time']) ? '+ 1 week' : $data['till_time'];
         }
         foreach ($data as $key => &$value) {
             if ($key === 'notAfter' || $key === 'notBefore') {
@@ -50,7 +51,8 @@ class Token
         $chars = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $last = strlen($chars) - 1;
         for ($i = 0; $i < $length; ++$i) {
-            $res .= $chars[mt_rand(0, $last)];
+            // The token is a secret: mt_rand() is predictable, random_int() is not.
+            $res .= $chars[random_int(0, $last)];
         }
 
         return $res;

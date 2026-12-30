@@ -76,6 +76,35 @@ class ServiceTest extends \PHPUnit\Framework\TestCase
         $this->assertFalse($token->check([]));
     }
 
+    public function testTokenEndsAtTillTimeWhenNotAfterIsNotGiven()
+    {
+        $tillTime = date('c', time() - 1);
+
+        $token = $this->service->issueToken(['till_time' => $tillTime]);
+
+        $this->assertSame(date('Y-m-d H:i:s', strtotime($tillTime)), $token->get('notAfter'));
+        $this->assertFalse($token->check([]));
+    }
+
+    public function testTokenWithoutAnyEndLivesAWeek()
+    {
+        $before = time();
+
+        $token = $this->service->issueToken([]);
+
+        $this->assertEqualsWithDelta($before + 7 * 24 * 3600, strtotime($token->get('notAfter')), 5);
+    }
+
+    public function testGeneratedStringsHaveTheAskedLengthAndAreNotRepeated()
+    {
+        $token = $this->issueToken();
+
+        $strings = array_map(fn () => $token->genString(), range(1, 100));
+
+        $this->assertSame(array_fill(0, 100, 32), array_map('strlen', $strings));
+        $this->assertCount(100, array_unique($strings));
+    }
+
     public function testFindToken()
     {
         $tokenString = (string) $this->issueToken();
