@@ -50,7 +50,7 @@ class Token
         $chars = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $last = strlen($chars) - 1;
         for ($i = 0; $i < $length; ++$i) {
-            $res .= $chars[mt_rand(0, $last)];
+            $res .= $chars[random_int(0, $last)];
         }
 
         return $res;
