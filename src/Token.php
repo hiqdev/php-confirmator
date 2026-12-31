@@ -50,7 +50,6 @@ class Token
         $chars = 'abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         $last = strlen($chars) - 1;
         for ($i = 0; $i < $length; ++$i) {
-            // The token is a secret: mt_rand() is predictable, random_int() is not.
             $res .= $chars[random_int(0, $last)];
         }
 
